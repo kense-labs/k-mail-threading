@@ -17,5 +17,14 @@ fn main() {
     // 03: reply arriving before parent still threads cleanly
     let r2 = mail_threading::group_threads("2:1\n1:0");
     assert(r2.ok && r2.messages == 2 && r2.threads == 1);
+    // diagnostic coverage
+    assert(mail_threading::threading_diagnostic(0) == "ok");
+    assert(mail_threading::threading_diagnostic(1) == "malformed_message_node");
+    assert(mail_threading::threading_diagnostic(2) == "reply_reference_cycle_detected");
+    assert(mail_threading::threading_diagnostic(99) == "unknown_threading_error");
+    assert(mail_threading::threading_diagnostic(-1) == "unknown_threading_error");
+    // edge coverage
+    let e4 = mail_threading::group_threads("0:0");
+    assert(!e4.ok && e4.rc == 1);
     print("E2E OK");
 }
