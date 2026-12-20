@@ -1,6 +1,6 @@
 namespace mail_threading;
 import std;
-import .internal.core;
+import .internal.mail_threading_core;
 
 struct ThreadSummary {
     ok:       bool = false,
@@ -32,8 +32,8 @@ fn group_threads(nodes: const u8[:]) -> ThreadSummary {
                 if col <= 0 || col + 1 >= line.len || n >= 16 {
                     return ThreadSummary { ok: false, rc: 1, .. };
                 }
-                let id = core::parse_i(line[..col]);
-                let parent = core::parse_i(line[col + 1..]);
+                let id = mail_threading_core::parse_i(line[..col]);
+                let parent = mail_threading_core::parse_i(line[col + 1..]);
                 if id <= 0 || parent < 0 {
                     return ThreadSummary { ok: false, rc: 1, .. };
                 }
@@ -52,7 +52,7 @@ fn group_threads(nodes: const u8[:]) -> ThreadSummary {
     var rcnt:  i64     = 0;
     for i in n {
         var cyc = false;
-        let rt = core::find_root(ids, parents, n, i, cyc);
+        let rt = mail_threading_core::find_root(ids, parents, n, i, cyc);
         if cyc {
             return ThreadSummary { ok: false, rc: 2, .. };
         }

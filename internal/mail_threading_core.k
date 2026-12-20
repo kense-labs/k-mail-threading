@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_threading_core;
 import std;
 
 fn parse_i(s: const u8[:]) -> i64 {
