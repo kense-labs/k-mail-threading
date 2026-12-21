@@ -9,7 +9,7 @@ struct ThreadSummary {
     threads:  i64  = 0,
 }
 
-fn threading_diagnostic(rc: i64) -> const u8[:] {
+inline fn threading_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_message_node"; }
     if rc == 2 { return "reply_reference_cycle_detected"; }
@@ -57,9 +57,9 @@ fn group_threads(nodes: const u8[:]) -> ThreadSummary {
             return ThreadSummary { ok: false, rc: 2, .. };
         }
         var seen = false;
-        for k in rcnt { if roots[k] == rt { seen = true; break; } }
+        for k in rcnt { if roots[(k) & 15] == rt { seen = true; break; } }
         if !seen {
-            roots[rcnt] = rt;
+            roots[(rcnt) & 15] = rt;
             rcnt += 1;
         }
     }
